@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Kalambe — Network Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F14;
+    --panel: #121820;
+    --panel-alt: #171F29;
+    --border: #232D38;
+    --text: #E4EAF0;
+    --text-dim: #8A97A6;
+    --text-faint: #4B5560;
+    --accent: #F2A65A;
+    --accent-dim: #7A5A38;
+    --up: #52D273;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(242,166,90,0.06), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--accent-dim); color: var(--text); }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    background: rgba(11,15,20,0.85);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo{
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo strong{ color: var(--text); font-weight: 600; }
+  .nav-links{
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .nav-links a{ text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover{ color: var(--accent); }
+  .nav-links li::before{ content: "/"; color: var(--text-faint); margin-right: 6px; }
+
+  @media (max-width: 640px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 88px 0 64px;
+  }
+
+  .status-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--up);
+    border: 1px solid rgba(82,210,115,0.35);
+    background: rgba(82,210,115,0.06);
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 28px;
+  }
+  .status-dot{
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--up);
+    box-shadow: 0 0 0 0 rgba(82,210,115,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(82,210,115,0.5); }
+    70%{ box-shadow: 0 0 0 8px rgba(82,210,115,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(82,210,115,0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .status-dot{ animation: none; }
+  }
+
+  .hero h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .hero h1 .accent{ color: var(--accent); }
+
+  .hero .role{
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-top: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero p.lead{
+    max-width: 620px;
+    margin-top: 22px;
+    color: var(--text-dim);
+    font-size: 1.02rem;
+  }
+
+  .contact-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .contact-row a{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 9px 14px;
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .contact-row a:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding: 56px 0; border-top: 1px solid var(--border); }
+  section:first-of-type{ border-top: none; }
+
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-head .idx{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+  .section-head h2{
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .section-head::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---------- TRACEROUTE (signature) ---------- */
+  .trace{
+    position: relative;
+    padding-left: 28px;
+  }
+  .trace::before{
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: linear-gradient(var(--border), var(--border));
+  }
+  .hop{
+    position: relative;
+    padding: 0 0 30px 22px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .hop.visible{ opacity: 1; transform: translateY(0); }
+  .hop:last-child{ padding-bottom: 0; }
+  .hop::before{
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .hop-meta{
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-faint);
+    margin-bottom: 4px;
+  }
+  .hop-meta .hopnum{ color: var(--accent); }
+  .hop h3{
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hop p{ color: var(--text-dim); font-size: 0.92rem; margin-top: 4px; }
+  .hop .tag{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+
+  /* ---------- EXPERIENCE LOG ---------- */
+  .log-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .log-card-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .log-card-top h3{
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .log-card-top .org{ color: var(--accent); font-family: var(--font-mono); font-size: 0.85rem; }
+  .log-card-top .duration{
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--up);
+    border: 1px solid rgba(82,210,115,0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .log-card ul{
+    margin-top: 14px;
+    padding-left: 18px;
+    color: var(--text-dim);
+    font-size: 0.94rem;
+  }
+  .log-card li{ margin-bottom: 8px; }
+  .log-card li::marker{ color: var(--accent); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .skill-group{
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+  .skill-group h4{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+  .chip-row{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .cert-card{
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cert-icon{
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+  .cert-card h4{ font-family: var(--font-display); font-size: 0.98rem; color: var(--text); }
+  .cert-card p{ font-size: 0.85rem; color: var(--text-dim); margin-top: 3px; }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .project-card{
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+  .project-card h3{
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .project-card .stack{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .project-card ul{
+    padding-left: 18px;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+  }
+  .project-card li{ margin-bottom: 6px; }
+  .project-card li::marker{ color: var(--text-faint); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .edu-row:last-child{ border-bottom: none; }
+  .edu-row .school{ font-family: var(--font-display); font-size: 0.98rem; color: var(--text); }
+  .edu-row .degree{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 48px 0 60px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  footer .prompt{
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  footer .prompt .accent{ color: var(--accent); }
+  footer .interests{
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><strong>PK</strong> // network-ops</div>
+    <ul class="nav-links">
+      <li><a href="#journey">journey</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="status-badge"><span class="status-dot"></span> OPEN TO WORK — NETWORK / NOC / CLOUD SUPPORT</div>
+    <h1>Piyush <span class="accent">Kalambe</span></h1>
+    <div class="role">Electronics &amp; Telecommunication Engineer · CCNA Trained · FTTH Field Experience</div>
+    <p class="lead">Recent E&amp;TC graduate with hands-on experience as a Jio Home Connect Intern at Reliance Jio — router and ONT installation, last-mile fault isolation, and back-office ticketing. Comfortable across TCP/IP, routing, switching, VLANs, DHCP, DNS and Linux basics, and looking for an entry-level role as a Network Engineer, NOC Engineer, or Cloud Support Engineer.</p>
+    <div class="contact-row">
+      <a href="mailto:Piyushkalambe2004@gmail.com">✉ Piyushkalambe2004@gmail.com</a>
+      <a href="tel:+919699558579">☎ +91 96995 58579</a>
+      <a href="https://linkedin.com/in/piyushkalambe8aba50255" target="_blank" rel="noopener">in/piyushkalambe8aba50255</a>
+    </div>
+  </header>
+
+  <section id="journey">
+    <div class="section-head"><span class="idx">01</span><h2>Route to here</h2></div>
+    <div class="trace">
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 1</span><span>education</span></div>
+        <h3>T.L. Joshi Vidyalaya, Wai</h3>
+        <p>Class X, Maharashtra State Board</p>
+      </div>
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 2</span><span>education</span></div>
+        <h3>Kisanveer Mahavidyalay College, Wai</h3>
+        <p>Class XII, Maharashtra State Board</p>
+      </div>
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 3</span><span>education</span></div>
+        <h3>Lokmanya Tilak College of Engineering, Mumbai</h3>
+        <p>B.E. in Electronics &amp; Telecommunication Engineering</p>
+      </div>
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 4</span><span>certification</span></div>
+        <h3>CCNA — Routing &amp; Switching</h3>
+        <p>Trained &amp; qualified by RST Forums</p>
+        <span class="tag">OSPF · EIGRP · VLANs</span>
+      </div>
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 5</span><span>certification</span></div>
+        <h3>AI &amp; Python Certification</h3>
+        <p>TNS India Foundation, 2025</p>
+      </div>
+      <div class="hop">
+        <div class="hop-meta"><span class="hopnum">hop 6</span><span>current</span></div>
+        <h3>Jio Home Connect Intern, Reliance Jio</h3>
+        <p>May 2026 — present</p>
+        <span class="tag">FTTH · ONT install · fault isolation</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><span class="idx">02</span><h2>Experience</h2></div>
+    <div class="log-card">
+      <div class="log-card-top">
+        <div>
+          <h3>Jio Home Connect Intern</h3>
+          <div class="org">Reliance Jio · Internship</div>
+        </div>
+        <div class="duration">MAY 2026 → PRESENT</div>
+      </div>
+      <ul>
+        <li>Performing on-site fiber/router and ONT installation, configuration, and last-mile network troubleshooting for home broadband customers under Jio Home Connect.</li>
+        <li>Handling back-office ticketing, fault diagnosis, and escalation tracking for connectivity and home-network issues — direct exposure to real-world network fault isolation.</li>
+        <li>Configuring and troubleshooting home networking equipment including routers, ONTs, and Wi-Fi setups.</li>
+        <li>Building practical field-to-back-office understanding of last-mile ISP network operations, bridging classroom/lab learning with real-world telecom infrastructure.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><span class="idx">03</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>Networking</h4>
+        <div class="chip-row">
+          <span class="chip">TCP/IP</span>
+          <span class="chip">LAN/WAN</span>
+          <span class="chip">Subnetting</span>
+          <span class="chip">VLANs</span>
+          <span class="chip">Routing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Protocols</h4>
+        <div class="chip-row">
+          <span class="chip">OSPF</span>
+          <span class="chip">RIP</span>
+          <span class="chip">EIGRP</span>
+          <span class="chip">DHCP</span>
+          <span class="chip">DNS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Cisco</h4>
+        <div class="chip-row">
+          <span class="chip">Router Config</span>
+          <span class="chip">Switch Config</span>
+          <span class="chip">Troubleshooting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Programming &amp; OS</h4>
+        <div class="chip-row">
+          <span class="chip">Python (Basics)</span>
+          <span class="chip">Linux (Basics)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head"><span class="idx">04</span><h2>Certifications</h2></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">CC</div>
+        <div>
+          <h4>CCNA (Routing &amp; Switching)</h4>
+          <p>Trained &amp; Qualified by RST Forums</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">AI</div>
+        <div>
+          <h4>Artificial Intelligence &amp; Python</h4>
+          <p>TNS India Foundation, 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="idx">05</span><h2>Projects</h2></div>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Mind Track</h3>
+        <div class="stack">Python · NumPy · Pandas · Scikit-learn · SciPy</div>
+        <ul>
+          <li>Real-time EEG-based system to detect and classify students' mental states in the classroom.</li>
+          <li>Signal preprocessing via bandpass filtering and feature engineering.</li>
+          <li>SVM (RBF kernel) for cognitive state classification, evaluated with accuracy metrics and cross-validation.</li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <h3>DHT11 Sensor Interfacing with STM32</h3>
+        <div class="stack">Embedded C · STM32 · DHT11 · LCD</div>
+        <ul>
+          <li>Temperature and humidity monitoring system built with a DHT11 sensor and STM32 microcontroller.</li>
+          <li>Real-time sensor readings displayed on an LCD using embedded C.</li>
+        </ul>
+      </div>
+      <div class="project-card">
+        <h3>4-Bit Adder Using FPGA</h3>
+        <div class="stack">Verilog · FPGA · Xilinx/Vivado</div>
+        <ul>
+          <li>Digital 4-bit binary adder implemented in Verilog on an FPGA board.</li>
+          <li>Hands-on experience in digital circuit design and hardware simulation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head"><span class="idx">06</span><h2>Education</h2></div>
+    <div class="edu-row">
+      <span class="school">Lokmanya Tilak College of Engineering, Mumbai</span>
+      <span class="degree">B.E. — Electronics &amp; Telecommunication</span>
+    </div>
+    <div class="edu-row">
+      <span class="school">Kisanveer Mahavidyalay College, Wai</span>
+      <span class="degree">Class XII — Maharashtra State Board</span>
+    </div>
+    <div class="edu-row">
+      <span class="school">T.L. Joshi Vidyalaya, Wai</span>
+      <span class="degree">Class X — Maharashtra State Board</span>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="prompt">connect@ <span class="accent">Piyushkalambe2004@gmail.com</span> · +91 96995 58579 · linkedin.com/in/piyushkalambe8aba50255</div>
+    <div class="interests">interests: networking · cloud computing · cyber security · artificial intelligence</div>
+  </footer>
+
+</div>
+
+<script>
+  const hops = document.querySelectorAll('.hop');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  hops.forEach(h => io.observe(h));
+
+  // reveal immediately for reduced-motion users
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    hops.forEach(h => h.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
